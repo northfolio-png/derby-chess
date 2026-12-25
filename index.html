@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Derby Chess</title>
+<meta name="description" content="Spurs against Arsenal, over the chess board.">
+<meta name="theme-color" content="#10291d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Derby Chess">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+  <header class="score" aria-label="Derby results so far">
+    <div class="half spurs-half"><span class="club">Spurs</span><b id="sSpurs">0</b></div>
+    <div class="half arsenal-half"><b id="sArsenal">0</b><span class="club">Arsenal</span></div>
+    <p id="sDraws"></p>
+  </header>
+  <div class="side" id="topSide"></div>
+  <div class="pitch">
+    <div id="board" role="group" aria-label="Chess board"></div>
+    <div id="shout" aria-hidden="true"></div>
+  </div>
+  <div class="side" id="botSide"></div>
+  <p id="status" role="status"></p>
+  <nav class="tools">
+    <button id="bUndo">Undo</button>
+    <button id="bHint">Hint</button>
+    <button id="bNew">New match</button>
+    <button id="bMore">Options</button>
+  </nav>
+</main>
+
+<dialog id="setup" aria-labelledby="setupT">
+  <form method="dialog">
+    <h1 id="setupT">Derby Chess</h1>
+    <fieldset class="teams"><legend>Your team</legend>
+      <label class="spurs-half"><input type="radio" name="team" value="spurs"><span class="art" id="tSpurs"></span>Spurs</label>
+      <label class="arsenal-half"><input type="radio" name="team" value="arsenal"><span class="art" id="tArsenal"></span>Arsenal</label>
+    </fieldset>
+    <fieldset class="first"><legend>Who moves first?</legend>
+      <label><input type="radio" name="first" value="me">Me</label>
+      <label><input type="radio" name="first" value="cpu">Computer</label>
+      <label><input type="radio" name="first" value="toss">Toss a coin</label>
+    </fieldset>
+    <fieldset class="levels"><legend>Computer’s division</legend><div id="levels"></div></fieldset>
+    <div class="acts"><p id="setupNote" hidden></p>
+      <button type="button" class="go" id="kick">Kick off</button>
+      <button type="button" class="quiet" id="setupBack">Back to match</button></div>
+  </form>
+</dialog>
+
+<dialog id="promo" aria-labelledby="promoT"><h2 id="promoT">Your pawn made it. Swap it for a…</h2><div id="promoPick"></div></dialog>
+
+<dialog id="full" aria-labelledby="fullT">
+  <p class="ft" id="fullT">Full time</p><h2 id="fullWho"></h2><p id="fullWhy"></p><p id="fullUp" class="up" hidden></p>
+  <button class="go" id="fullNext"></button>
+  <button class="quiet" id="fullSetup">Change team or level</button>
+  <button class="quiet" id="fullLook">Look at the board</button>
+</dialog>
+
+<dialog id="more" aria-labelledby="moreT">
+  <h2 id="moreT">Options</h2>
+  <label class="sw">Sounds<input type="checkbox" id="oSound" role="switch"></label>
+  <label class="sw">Show where a piece can go<input type="checkbox" id="oDots" role="switch"></label>
+  <label class="sw">Traditional knights and rooks<input type="checkbox" id="oClassic" role="switch"></label>
+  <p class="tip" id="installTip">To play it like an app, open this page in Safari, tap Share, then “Add to Home Screen”.</p>
+  <button class="go" id="moreDone">Done</button>
+</dialog>
+<script src="engine.js"></script>
+<script src="pieces.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
